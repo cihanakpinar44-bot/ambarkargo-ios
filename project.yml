@@ -1,0 +1,39 @@
+name: AmbarKargo
+options:
+  bundleIdPrefix: org.ambarkargo
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    VERSIONING_SYSTEM: apple-generic
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    DEVELOPMENT_TEAM: ""
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 11.0.0
+targets:
+  AmbarKargo:
+    type: application
+    platform: iOS
+    sources:
+      - path: AmbarKargo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.ambarkargo.app
+        PRODUCT_NAME: AmbarKargo
+        INFOPLIST_FILE: AmbarKargo/Info.plist
+        CODE_SIGN_ENTITLEMENTS: AmbarKargo/AmbarKargo.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Manual
+        ENABLE_BITCODE: NO
+    scheme:
+      gatherCoverageData: false
+    dependencies:
+      - package: Firebase
+        product: FirebaseMessaging

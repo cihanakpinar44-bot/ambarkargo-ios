@@ -1,0 +1,41 @@
+# Codemagic bulut derleme: Mac olmadan iPhone uygulamasını derler ve TestFlight'a yükler.
+# Gerekenler (BENI-OKU-IPHONE.txt):
+#  - Codemagic → Teams → Integrations → App Store Connect: API anahtarı "ambarkargo" adıyla eklenmiş olmalı
+#  - AmbarKargo/GoogleService-Info.plist dosyası (Firebase konsolundan) klasöre konmuş olmalı
+workflows:
+  ios-testflight:
+    name: Ambar Kargo iPhone → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: ambarkargo
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: org.ambarkargo.app
+      xcode: latest
+    scripts:
+      - name: Firebase dosyası kontrolü
+        script: |
+          if [ ! -f AmbarKargo/GoogleService-Info.plist ]; then
+            echo "UYARI: AmbarKargo/GoogleService-Info.plist yok. Uygulama çalışır ama telefon bildirimleri kapalı olur."
+          fi
+      - name: Xcode projesini oluştur
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: İmzalama profillerini uygula
+        script: xcode-project use-profiles
+      - name: Sürüm numarasını artır
+        script: |
+          # Codemagic her derlemede BUILD_NUMBER'ı bir artırır; TestFlight aynı numarayı iki kez kabul etmez
+          agvtool new-version -all $((BUILD_NUMBER + 1))
+      - name: Uygulamayı derle (.ipa)
+        script: xcode-project build-ipa --project AmbarKargo.xcodeproj --scheme AmbarKargo
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

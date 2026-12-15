@@ -1,0 +1,59 @@
+APP STORE METİNLERİ (App Store Connect'e kopyalayın)
+===================================================
+
+Ad (30 karakter):            Ambar Kargo
+Alt başlık (30 karakter):    Nakliye teklifi ve yük havuzu
+Kategori:                    Birincil: İş · İkincil: Yardımcı Araçlar
+Yaş sınırı:                  4+
+Telif hakkı:                 2026 Ambar Kargo
+Destek URL'si:               https://ambarkargo.org/kunye
+Pazarlama URL'si:            https://ambarkargo.org/mobil-uygulama
+Gizlilik politikası URL'si:  https://ambarkargo.org/kvkk
+
+Tanıtım metni (170 karakter):
+Evden eve, parça eşya, tır, kamyonet ve doblo nakliyesi için onaylı firmalardan ücretsiz teklif al. Nakliyeciler için güzergâhına uygun yükler cebinde.
+
+Açıklama:
+Ambar Kargo, yükü olanlarla nakliye firmalarını buluşturan nakliye platformudur.
+
+YÜKÜ OLANLAR İÇİN
+• Taşınacak eşyanı ya da yükünü birkaç adımda yaz, onaylı firmalardan ücretsiz teklif al.
+• Teklifleri fiyat, puan ve firma bilgilerine göre karşılaştır, sana uyanı seç.
+• Firmalarla uygulama içinden mesajlaş; numaranı istersen gizli tut.
+• Yeni teklif geldiğinde anında bildirim al.
+• Evden eve nakliyat, mobilya taşıma, parça eşya, beyaz eşya, şehirlerarası nakliyat, tır, kamyonet, panelvan, doblo, koli ve paletli yük, eşya depolama ve daha fazlası.
+• Fiyat hesaplama araçlarıyla taşımadan önce yaklaşık fiyatı öğren.
+
+NAKLİYECİLER İÇİN
+• Yük havuzunda 81 ildeki yükleri güzergâha, araç tipine ve yük şekline göre filtrele.
+• Güzergâhına uyan yeni iş düşünce telefonuna bildirim gelsin.
+• Sesli asistanla direksiyondayken konuşarak iş ara.
+• Teklif ver, müşteriyle mesajlaş, firma profilini ve belgelerini yönet.
+
+Üyelik ve teklif almak ücretsizdir.
+
+Anahtar kelimeler (100 karakter, virgülle):
+nakliye,nakliyat,evden eve,yük,tır,kamyonet,ambar,taşıma,lojistik,parça eşya,mobilya,teklif
+
+------------------------------------------------------------
+İNCELEME NOTU (App Review Information → Notes)
+------------------------------------------------------------
+Ambar Kargo connects people who need to move goods with verified transport companies in Turkey.
+Native features in the app:
+- Push notifications (new offers, new messages, new loads matching a carrier's route) via APNs/FCM.
+- Voice assistant for drivers in the load pool (microphone + speech recognition) so carriers can search loads hands-free.
+- Native offline screen with retry, pull-to-refresh, and phone/WhatsApp links opening the native apps.
+Account deletion: "Hesap silme" link at the bottom of every page (https://ambarkargo.org/hesap-silme).
+Demo accounts:
+- Carrier (firma): [e-posta] / [şifre]  → Yük Havuzu, teklif verme, sesli asistan
+- Customer (müşteri): [e-posta] / [şifre] → İlan ver, teklifleri gör
+
+------------------------------------------------------------
+UYGULAMA GİZLİLİĞİ (App Privacy) — soruların cevapları
+------------------------------------------------------------
+Veri toplanıyor mu? Evet.
+- İletişim bilgileri: Ad, e-posta, telefon → Uygulama işlevselliği · Kimliğe bağlı · İzleme YOK
+- Kullanıcı içeriği: Mesajlar, ilan metinleri, fotoğraflar → Uygulama işlevselliği · Kimliğe bağlı · İzleme YOK
+- Tanımlayıcılar: Cihaz kimliği (bildirim için) → Uygulama işlevselliği · Kimliğe bağlı · İzleme YOK
+- Ses verisi: Sesli asistan konuşması anlık işlenir, saklanmaz → "Toplanmıyor" işaretlenebilir
+Reklam / izleme (tracking): YOK

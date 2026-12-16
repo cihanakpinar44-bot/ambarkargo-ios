@@ -32,6 +32,7 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGN_STYLE: Manual
         ENABLE_BITCODE: NO
+        TARGETED_DEVICE_FAMILY: "1"
     scheme:
       gatherCoverageData: false
     dependencies:

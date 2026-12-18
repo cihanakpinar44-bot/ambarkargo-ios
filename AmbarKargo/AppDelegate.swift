@@ -7,7 +7,6 @@ import FirebaseMessaging
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate, MessagingDelegate {
 
-    var window: UIWindow?
     let anaEkran = WebEkrani()
 
     /// Firebase dosyası (GoogleService-Info.plist) yoksa uygulama yine çalışır, yalnızca bildirimler kapalı olur.
@@ -27,10 +26,6 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
             anaEkran.baslangicAdresi = AppDelegate.adres(bilgi)
         }
 
-        window = UIWindow(frame: UIScreen.main.bounds)
-        window?.rootViewController = anaEkran
-        window?.makeKeyAndVisible()
-
         // Daha önce izin verildiyse cihaz kimliğini yenile
         UNUserNotificationCenter.current().getNotificationSettings { ayar in
             if ayar.authorizationStatus == .authorized || ayar.authorizationStatus == .provisional {
@@ -39,6 +34,15 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
             DispatchQueue.main.async { self.anaEkran.izinDurumu(ayar.authorizationStatus) }
         }
         return true
+    }
+
+    // MARK: - Sahne (iOS 13+ zorunlu sahne yaşam döngüsü; pencere SceneDelegate'te kurulur)
+
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let ayar = UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
+        ayar.delegateClass = SceneDelegate.self
+        return ayar
     }
 
     // MARK: - Bildirim izni (site "requestPush" dediğinde)
